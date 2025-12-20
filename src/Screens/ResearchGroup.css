@@ -1,9 +1,75 @@
-#researchGroupHeader{
-    margin: 5% 0% 5% 41%
+/* Container for the whole page */
+.research-container {
+    max-width: 900px;
+    margin: 60px auto; /* Centers the content without using 41% margins */
+    padding: 0 40px;
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: #2d3436;
+    line-height: 1.8;
 }
 
-@media only screen and (max-width: 992px) {
-    #researchGroupHeader{
-        margin-left: 32%;
+/* Header Styling */
+#researchGroupHeader {
+    font-size: 2.5rem;
+    color: #002c5f; /* Deep Navy */
+    border-bottom: 3px solid #002c5f;
+    display: inline-block;
+    margin-bottom: 30px;
+}
+
+/* Mission section styling */
+.lead-text {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #444;
+}
+
+/* Question list styling */
+.mission-list {
+    background-color: #f1f4f8;
+    padding: 30px 40px 30px 50px;
+    border-radius: 12px;
+    border-left: 5px solid #002c5f;
+    list-style-type: none;
+}
+
+.mission-list li {
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.mission-list li::before {
+    content: "•";
+    color: #002c5f;
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+/* Contact CTA section */
+.contact-cta {
+    margin-top: 60px;
+    text-align: center;
+    padding: 20px;
+    background: #002c5f;
+    color: white;
+    border-radius: 8px;
+}
+
+.contact-cta h5 {
+    margin: 0;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+/* Responsive fixes */
+@media (max-width: 768px) {
+    .research-container {
+        margin: 20px auto;
+        padding: 0 20px;
+    }
+    #researchGroupHeader {
+        font-size: 2rem;
     }
 }
