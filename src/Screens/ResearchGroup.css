@@ -52,9 +52,11 @@
     margin-top: 60px;
     text-align: center;
     padding: 20px;
-    background: #002c5f;
+    background: linear-gradient(90deg, #002855 0%, #41B6E6 100%);
     color: white;
     border-radius: 8px;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+    box-shadow: 0 6px 18px rgba(2,36,71,0.12);
 }
 
 .contact-cta h5 {
