@@ -1,0 +1,28 @@
+{
+  "files": {
+    "main.css": "http://aamurthy.com/static/css/main.8dbd55e7.css",
+    "main.js": "http://aamurthy.com/static/js/main.addf5473.js",
+    "static/js/453.71b58b9f.chunk.js": "http://aamurthy.com/static/js/453.71b58b9f.chunk.js",
+    "static/media/Figure1.jpeg": "http://aamurthy.com/static/media/Figure1.087358bc06c448eabc36.jpeg",
+    "static/media/encapsulation.png": "http://aamurthy.com/static/media/encapsulation.7e23fc3e3df0b7e51623.png",
+    "static/media/Figure3.png": "http://aamurthy.com/static/media/Figure3.6f2ab7533973c1e6b5a8.png",
+    "static/media/Figure2.jpeg": "http://aamurthy.com/static/media/Figure2.0633a83f40aa8c61ab00.jpeg",
+    "static/media/background.png": "http://aamurthy.com/static/media/background.8950ca58c559d4928cb2.png",
+    "static/media/SIMS.png": "http://aamurthy.com/static/media/SIMS.a4e51a5bf7bbe2564f17.png",
+    "static/media/qubit_variations.png": "http://aamurthy.com/static/media/qubit_variations.25aedad1e2a50962491a.png",
+    "static/media/rdf.png": "http://aamurthy.com/static/media/rdf.9753861b5ed3080052b2.png",
+    "static/media/hydride_afm.png": "http://aamurthy.com/static/media/hydride_afm.894577d78490151f3633.png",
+    "static/media/Murthy_CV.pdf": "http://aamurthy.com/static/media/Murthy_CV.041e2715c3adfd04c09e.pdf",
+    "static/media/person_lab.jpg": "http://aamurthy.com/static/media/person_lab.6ee7660deccf4c1a5b32.jpg",
+    "static/media/SQMS_logo copy.png": "http://aamurthy.com/static/media/SQMS_logo copy.d913a6b9f1b829b5a859.png",
+    "static/media/Northwestern-logo.jpeg": "http://aamurthy.com/static/media/Northwestern-logo.82d1d76beda6e3f817e9.jpeg",
+    "index.html": "http://aamurthy.com/index.html",
+    "main.8dbd55e7.css.map": "http://aamurthy.com/static/css/main.8dbd55e7.css.map",
+    "main.addf5473.js.map": "http://aamurthy.com/static/js/main.addf5473.js.map",
+    "453.71b58b9f.chunk.js.map": "http://aamurthy.com/static/js/453.71b58b9f.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.8dbd55e7.css",
+    "static/js/main.addf5473.js"
+  ]
+}
