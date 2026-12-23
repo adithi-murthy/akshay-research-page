@@ -1,13 +1,9 @@
 body {
   margin: 0;
-  /* font-family: -apple-system, BlinkMacSystemFont, "Montserrat" "Segoe UI", "Roboto", "Oxygen",
-    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-    sans-serif; */
-  font-family: Helvetica, Arial, sans-serif !important;
-
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color: pink;
 }
 
 code {
@@ -16,12 +12,11 @@ code {
 }
 
 .hashlink {
-  margin: 2% 2% 0% 2%;
   text-decoration: none;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.65);
   white-space: nowrap;
   border-bottom: 2px solid transparent;
-  transition: border-bottom 0.75s;
+  transition: border-bottom 0.4s, color 0.2s;
   text-align: center;
 }
 
@@ -32,19 +27,18 @@ code {
 
 .link {
   text-decoration: none;
-  color: rgb(0, 3, 46);
-  border-bottom: 2px solid transparent;
-  transition: border-bottom 0.75s;
+  color: var(--link);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s, color 0.2s;
 }
 
 .link:hover {
-  color: blue;
-  border-bottom: 2px solid blue;
+  color: var(--accent-hover);
+  border-bottom: 1px solid var(--accent-hover);
 }
 
 @media only screen and (max-width: 1200px) {
   .hashlink:hover {
     border-bottom: solid transparent;
-    margin: 2% 2% 0% 2%;
   }
 }

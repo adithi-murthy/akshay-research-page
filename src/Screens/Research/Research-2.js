@@ -1,4 +1,5 @@
 import React from "react";
+import TopicNav from "../../Components/TopicNav";
 import { Research2Text } from "../../Text/IndividualResearchPages/Research-2";
 import Research2Figure from "../../assets/Figure2.jpeg";
 import {
@@ -24,6 +25,7 @@ const Research2 = () => {
           <li>{Research2Publication2}</li>
         </ol>
       </div>
+      <TopicNav current={1} />
     </div>
   );
 };

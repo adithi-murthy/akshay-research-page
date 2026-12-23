@@ -1,34 +1,68 @@
-.researchCardImage {
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-  max-width: 100%;
-}
-#structureImg,
-#impuritiesImg {
-  margin: 25% 0% 18% 0%;
-}
-#propertiesText {
-  margin: 11% 0% 4% 0%;
-}
 #researchIntro {
-  margin: 0% 5% 5% 5%;
+  max-width: 760px;
+  margin: -8px auto 40px auto;
   text-align: center;
+  font-size: 1.05rem;
+  color: var(--muted);
 }
-
-@media only screen and (max-width: 1060px) {
-  #researchID {
-    display: block;
-  }
-  #propertiesImg {
-    max-width: 60%;
-  }
-  #structureImg,
-  #impuritiesImg {
-    margin: 0% auto 0% auto;
-    max-width: 80%;
-  }
-  #propertiesText {
-    margin-bottom: 5%;
-  }
+.researchGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+.researchCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.researchCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+.researchCardMedia {
+  height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--media-bg);
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.researchCardMedia img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.researchCardBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px 24px 24px 24px;
+}
+.researchCardBody h3 {
+  font-size: 1.2rem;
+  margin: 0 0 10px 0;
+}
+.researchCardTitle {
+  color: var(--heading);
+  text-decoration: none;
+}
+.researchCard:hover .researchCardTitle {
+  color: var(--accent);
+}
+.researchCardBody p {
+  color: var(--muted);
+  font-size: 0.97rem;
+  margin: 0 0 18px 0;
+}
+.readMore {
+  margin-top: auto;
+  font-weight: 600;
+  color: var(--accent);
 }

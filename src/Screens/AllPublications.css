@@ -1,0 +1,134 @@
+.pubPage {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 56px 24px 88px 24px;
+}
+.pubTop h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 6px 0;
+}
+.pubMeta {
+  color: var(--muted);
+  margin: 0 0 22px 0;
+}
+.pubToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+.pubSearch {
+  flex: 1 1 300px;
+  padding: 11px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+}
+.pubSearch:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.pubSectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.4rem;
+  margin: 44px 0 6px 0;
+}
+.countBadge {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.yearGroup {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 0 20px;
+  padding: 20px 0 6px 0;
+  border-top: 1px solid var(--border);
+}
+.yearHeading {
+  position: sticky;
+  top: 76px;
+  align-self: start;
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.pubList {
+  margin: 0;
+  padding-left: 2.1rem;
+}
+.pubList li {
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.pubLink {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 10px;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.55;
+  text-decoration: none;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.pubLink:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.pubEmpty {
+  color: var(--muted);
+  padding: 24px 0;
+}
+.pubNote {
+  margin-top: 40px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .yearGroup {
+    grid-template-columns: 1fr;
+  }
+  .yearHeading {
+    position: static;
+    margin-bottom: 10px;
+  }
+  .pubList {
+    padding-left: 1.6rem;
+  }
+}
+
+.copyCite {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.55;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.copyCite:hover,
+.copyCite:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}

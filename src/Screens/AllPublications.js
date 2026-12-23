@@ -1,62 +1,149 @@
-import React from "react";
+import React, { useMemo, useState } from "react";
+import { published, preprints } from "../Text/AllPublicationsData";
+import "./AllPublications.css";
+
+const SCHOLAR =
+  "https://scholar.google.com/citations?user=k7on3FAAAAAJ&hl=en";
+
+const plain = (html) =>
+  html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&[a-z]+;/gi, " ")
+    .toLowerCase();
+
+const withNumbers = (items) =>
+  items.map((e, i) => ({ ...e, n: i + 1, text: plain(e.html) }));
+
+const groupByYear = (items) => {
+  const groups = [];
+  items.forEach((e) => {
+    const last = groups[groups.length - 1];
+    if (last && last.year === e.year) last.items.push(e);
+    else groups.push({ year: e.year, items: [e] });
+  });
+  return groups;
+};
+
+const citationText = (html) => {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const link = doc.querySelector("a.pubLink");
+  const url = link ? link.getAttribute("href") : "";
+  doc.querySelectorAll("a.pubLink").forEach((a) => a.remove());
+  const text = doc.body.textContent
+    .replace(/\s+/g, " ")
+    .replace(/\s+([,.;])/g, "$1")
+    .trim();
+  return url ? text + ". " + url : text;
+};
+
+const CopyCitation = ({ html }) => {
+  const [state, setState] = useState("idle");
+  const copy = async () => {
+    const text = citationText(html);
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (err) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      if (!ok) {
+        setState("error");
+        setTimeout(() => setState("idle"), 2000);
+        return;
+      }
+    }
+    setState("copied");
+    setTimeout(() => setState("idle"), 1800);
+  };
+  return (
+    <button type="button" className="copyCite" onClick={copy}>
+      {state === "copied"
+        ? "Copied"
+        : state === "error"
+        ? "Copy failed"
+        : "Copy citation"}
+    </button>
+  );
+};
+
+const PubSection = ({ title, entries, query }) => {
+  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const shown = entries.filter((e) =>
+    terms.every((t) => e.text.includes(t) || String(e.year).includes(t))
+  );
+  const groups = groupByYear(shown);
+  return (
+    <section>
+      <h2 className="pubSectionTitle">
+        {title} <span className="countBadge">{shown.length}</span>
+      </h2>
+      {groups.length === 0 && <p className="pubEmpty">No matches.</p>}
+      {groups.map((g) => (
+        <div className="yearGroup" key={g.year}>
+          <h3 className="yearHeading">{g.year}</h3>
+          <ol className="pubList">
+            {g.items.map((e) => (
+              <li key={e.n} value={e.n}>
+                <span dangerouslySetInnerHTML={{ __html: e.html }} />
+                <CopyCitation html={e.html} />
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </section>
+  );
+};
 
 const Publications = () => {
+  const [query, setQuery] = useState("");
+  const pub = useMemo(() => withNumbers(published), []);
+  const pre = useMemo(() => withNumbers(preprints), []);
+
   return (
-    <div style={{margin: "5% 5% 5% 5% "}}>
-      <h1>Publications</h1>
-      <ol>
-       <li><b>Murthy, A. A.</b>;... Grassellino, A.; Romanenko, A., Identifying materials-level sources of performance variation in superconducting transmon qubits. arXiv preprint arXiv:2503.14424. <a href="https://doi.org/10.48550/arXiv.2503.14424">[HTML]</a></li>
-        <li>Park, J. M.; Mootz, M.; Kim, R. H. J.; Chong, Z.; Haeuser, S.; Chan, R. K.; Luo, L.; Goronzy, D. P.; Hersam, M. C.; Perakis, I. E.; <b>Murthy, A. A.</b>; Romanenko, A.; Grassellino, A.; Wang, J., Vortex-Controlled Quasiparticle Multiplication and Self-Growth Dynamics in Superconducting Resonators. arXiv preprint arXiv:2511.03853. <a href="https://doi.org/10.48550/arXiv.2511.03853">[HTML]</a></li>
-        <li>Chouhan, V.; Bice, D.; Cravatta, A.; <b>Murthy, A. A.</b>; Netepenko, A.; Ring, T.; Smith, D.; Wu, G., Performance Enhancement of Medium-Temperature Baked Niobium SRF Cavity by Surface Contamination Removal. arXiv preprint arXiv:2509.14439. <a href="https://doi.org/10.48550/arXiv.2509.14439">[HTML]</a></li>
-        <li>Kim, R. H. J.; Haeuser, S.; Park, J. -M.; Chan, R.; Oh, J. S.; Koschny, T.; Zhou, L.; Kramer, M. J.; <b>Murthy, A. A.</b>; Bal, M.; Crisa, F.; Garattoni, S.; Zhu, S.; Lunin, A.; Olaya, D.; Hopkins, P.; Romanenko, A.; Grassellino, A.; Wang, J., Terahertz near-field imaging of sidewall-induced losses in superconducting qubits. <i>Applied Physics Letters</i>, 127 (11) <b>2025</b>, 114002. <a href="https://doi.org/10.1063/5.0284028">[HTML]</a></li>
-        <li>Zhu, S.; You, X.; Alyanak, U.; Bal, M.; Crisa, F.; Garattoni, S.; Lunin, A.; Pilipenko, R.; <b>Murthy, A. A.</b>; Romanenko, A.; Grassellino, A., Disentangling the impact of quasiparticles and two-level systems on the statistics of superconducting-qubit lifetime. <i>Physical Review Applied</i>, 24 (3) <b>2025</b>, 034002. <a href="https://doi.org/10.1103/x4ny-17lk">[HTML]</a></li>
-        <li>Sung, Z; Bafia, D.; Cano, A.; <b>Murthy, A. A.</b>; Lee, J. Y.; Reagor, M; Rubio-Zuazo, J.; Grassellino, A.; Romanenko, A., Discovery of Nb Hydride Precipitates in Superconducting Qubits. arXiv preprint arXiv:2508.10889. <a href="https://doi.org/10.48550/arXiv.2508.10889">[HTML]</a></li>
-        <li>Lunin, A.; Bal, M.; <b>Murthy, A. A.</b>; Zhu, S.; Grassellino, A.; Romanenko, A., Analysis of RF Surface Loss in a Planar 2D Qubit. arXiv preprint arXiv:2507.18672. <a href="https://doi.org/10.48550/arXiv.2507.18672">[HTML]</a></li>
-        <li>Abdisatarov, B.; Eremeev, G. V.; Elsayed-Ali, H. E.; Bafia, D.; Netepenko, A.; <b>Murthy, A. A.</b>; Sung, Z. H.; Carlos, C. P. A.; Leith, S.; Rosaz, G.; Calatroni, S.; Romanenko, A.; Grassellino, A., Optimizing superconducting Nb film cavities by mitigating medium-field Q-slope through annealing. <i>Superconductor Science and Technology</i>, <b>2025</b>. <a href="https://doi.org/10.1088/1361-6668/ade635">[HTML]</a></li>
-        <li>Kim, T.; Roy, T.; You, X.; Li, A. C. Y.; Lamm, H.; Pronitchev, O.; Bal, M.; Garattoni, S.; Crisa, F.; Bafia, D.; Kurkcuoglu, D.; Pilipenko, R.; Heidler, P.; Bornman, N.; van Zanten, D.; Zorzetti, S.; Harnik, R.; <b>Murthy, A. A.</b>; Lunin, A.; Belomestnykh, S.; Zhu, S.; Wang, C.; Vallieres, A.; Huang, Z.; Koch, J.; Grassellino, A.; Chakram, S.; Romanenko, A.; Lu, Y., Ultracoherent superconducting cavity-based multiqudit platform with error-resilient control. arXiv preprint arXiv:2506.03286. <a href="https://doi.org/10.48550/arXiv.2506.03286">[HTML]</a></li>
-        <li>Krasnikova, Y. V.; <b>Murthy, A. A.</b>; Bafia, D.; Crisa, F.; Clairmont, A.; Sung, Z.; Lee, J.; Cano, A.; Shinde, M.; van Zanten, D. M. T.; Bal, M.; Romanenko, A.; Grassellino, A.; Dhundwal, R.; Fuchs, D.; Reisinger, T.; Pop, I. M.; Suter, A.; Prokscha, T.; Salman, Z., Experimental Observation of Short-Range Magnetic Correlations in Amorphous NbO and TaO Thin Films. arXiv preprint arXiv:2505.07957. <a href="https://doi.org/10.48550/arXiv.2505.07957">[HTML]</a></li>
-        <li>Park, J. -M.; Chong, Z. X.; Kim, R. H. J.; Haeuser, S.; Chan, R.; <b>Murthy, A. A.</b>; Kopas, C. J; Marshall, J.; Setiawan, D.; Lachman, E.; Mutus, J. Y.; Yadavalli, K.; Grassellino, A.; Romanenko, A.; Wang, J., Probing Non-Equilibrium Pair-Breaking and Quasiparticle Dynamics in Nb Superconducting Resonators Under Magnetic Fields. <i>Materials</i>, 18 (3) <b>2025</b>, 569. <a href="https://doi.org/10.3390/ma18030569">[HTML]</a></li>
-        <li>Bal, M.*; <b>Murthy, A. A.*</b>; Zhu, S.*; Crisa, F.*;...Romanenko, A., Grassellino, A., Systematic Improvements in Transmon Qubit Coherence Enabled by Niobium Surface Encapsulation. <i>npj Quantum</i>, 10 (1) <b>2024</b>, 43. <a href="https://www.nature.com/articles/s41534-024-00840-x">[HTML]</a></li>
-        <li>Bafia, D.; <b>Murthy, A. A.</b>; Grassellino, A.; Romanenko, A., Oxygen Vacancies in Niobium Pentoxide as a Source of Two-Level System Losses in Superconducting Niobium. <i>Phys. Rev. App.</i> 22 (2), <b>2024</b>, 024035. <a href="https://journals.aps.org/prapplied/abstract/10.1103/PhysRevApplied.22.024035">[HTML]</a></li>
-        <li>Oh, J.-S.; Zaman, R.; <b>Murthy, A. A.</b>; Bal, M.; Crisa, F.; Zhu, S.; Torres-Castanedo, C. G.; Kopas, C. J.; Mutus, J. Y.; Jing, D.; Zasadzinski, J.; Grassellino, A.; Romanenko, A.; Hersam, M. C.; Bedzyk, M. J.; Kramer, M. J.; Zhou, B.-C.; Zhou, L., Structure and Formation Mechanisms in Tantalum and Niobium Oxides in Superconducting Quantum Circuits. <i>ACS Nano</i>, 18 (30) <b>2024</b>, 19732-19741. <a href="https://pubs.acs.org/doi/10.1021/acsnano.4c05251">[HTML]</a></li>
-        <li>Abdisatrov, B.; Bafia, D.; <b>Murthy, A. A.</b>; Eremeev, G.; Elsayed-Ali, H. E.; Lee, J.; Netepenko, A.; Carlos, C. P. A.; Leith, S.; Rosaz, G. J.; Romanenko, A.; Grassellino, A., Direct Measurement of Microwave Loss in Nb Films for Superconducting Qubits. <i>App. Phys. Lett</i>. 125 (12), <b>2024</b>, 124002. <a href="https://pubs.aip.org/aip/apl/article/125/12/124002/3312752/Direct-measurement-of-microwave-loss-in-Nb-films">[HTML]</a></li>
-        <li>Oh, J.-S.; Kopas, C. J.; Marshall, J.; Fang, X.; Joshi, K. R.; Datta, A.; Ghimire, S.; Park, J.-M.; Kim, R.; Setiawan, D.; Lachman, E.; Mutus, J. Y.; <b>Murthy, A. A.</b>; Grassellino, A.; Romanenko, A.; Zasadzinski, J.; Wang, J.; Prozorov, R.; Yadavalli, K.; Kramer, M. J.; Zhou, L., Exploring the Relationship between Deposition Method, Microstructure, and Performance of Nb/Si-based Superconducting Coplanar Waveguide Resonators. <i>Acta Mater.</i>, <b>2024</b>. <a href="https://www.sciencedirect.com/science/article/pii/S1359645424005044">[HTML]</a></li>
-        <li>Sung, Z. H.; Cano, A.; <b>Murthy, A. A.</b>; Karapetrova, E.; Lee, J.; Martinello, M.; Grassellino, A.; Romanenko, A., Direct Observation of Nanometer Size Hydride Precipitations on Superconducting Niobium. <i>Sci. Reports</i>, 14 (1), <b>2024</b>, 26916. <a href="https://www.nature.com/articles/s41598-024-77905-6">[HTML]</a></li>
-        <li>Kopas, C. J.; Goronzy D. P.; Pham, T.; Torres Castanedo, C. G.; Cheng, M.; Cochrane, R.; Nast, P.; Lachman, E.; Zhelev, N. Z.; Vallières, A.; <b>Murthy, A. A.</b>; Oh, J.-S.; Zhou, L.; Kramer, M. J.; Cansizoglu, H.; Bedzyk, M. J.; Dravid, V. P.; Romanenko, A.; Grassellino, A.; Mutus, J. Y.; Hersam M. C..; Yadavalli, K.; Enhanced Superconducting Qubit Performance through Ammonium Fluoride etch. <i>Mater. Quantum Technol.</i>, 4, <b>2024</b>, 045101. <a href="https://iopscience.iop.org/article/10.1088/2633-4356/ad88cc">[HTML]</a></li>
-        <li>Zhu, S.; You, X.; Alyanak, U.; Bal, M.; Crisa, F.; Garattoni, S.; Lunin, A.; Pilipenko, R.; <b>Murthy, A. A.</b>; Romanenko, A.; Grassellino, A., Disentangling the Impact of Quasiparticles and Two-Level Systems on the Statistics of Superconducting Qubit Lifetime. arXiv preprint arXiv:2409.09926, <b>2024</b> <a href="https://arxiv.org/abs/2409.09926">[HTML]</a></li>
-        <li>Lee, J.*; Sitaraman N. S.*; Sung, Z.; Arias, T. A.; <b>Murthy, A. A.</b>; Grassellino, A.; Romanenko, A., Stress-induced structural changes in superconducting Nb thin films.  <i>Phys. Rev. Mater.</i>, 7 (6), <b>2023</b>, L063201 <a href="https://journals.aps.org/prmaterials/abstract/10.1103/PhysRevMaterials.7.L063201">[HTML]</a></li>
-        <li>Li, S.; Ouyang, D.; Zhang, N.; Zhang, Y.; <b>Murthy, A. A.</b>; Li, Y.; Liu, S.; Zhai, T., Substrate Engineering for Chemical Vapor Deposition Growth of Large‐Scale Two‐Dimensional Transition Metal Dichalcogenides.  <i>Adv. Mater.</i>, <b>2023</b>, 34, 2211855<a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/adma.202211855">[HTML]</a></li>
-        <li>He, X.; Deng, Y.; Ouyang, D.; Zhang, N.; Wang, J.; <b>Murthy, A. A.</b>; Spanopoulos, I.; Islam, S. M.; Tu, Q.; Xing, G.; Li, Y.; Dravid, V. P.; Zhai, T., Recent Development of Halide Perovskite Materials and Devices for Ionizing Radiation Detection.  <i>Chem. Rev.</i>, 23 (4), <b>2023</b>, 1207-1261 <a href="https://pubs.acs.org/doi/abs/10.1021/acs.chemrev.2c00404">[HTML]</a></li>       
-        <li><b>Murthy, A. A.</b>; Das, P. M.; Ribet, S. M.;  Kopas, C.; Lee, J.; Reagor, M. J.; Zhou, L.; Kramer, M. J.; Hersam, M. C.; Checchin, M.; Grassellino, A.; dos Reis, R.; Dravid, V. P.; Romanenko, A., Developing a Chemical and Structural Understanding of the Surface Oxide in a Niobium Superconducting Qubit.  <i>ACS Nano</i>, 16 (10), <b>2022</b>, 17257–17262 <a href="https://doi.org/10.1021/acsnano.2c07913">[HTML]</a></li>
-        <li><b>Murthy, A. A.</b>; Lee, J.; Kopas, C.; Reagor, M. J.; McFadden, A. P.; Pappas, D. P.;  Checchin, M.; Grassellino, A.; Romanenko, A., TOF-SIMS analysis of decoherence sources in superconducting qubits. <i>App. Phys. Lett.</i> 120 (4), <b>2022</b>, 044002 <a href="https://aip.scitation.org/doi/full/10.1063/5.0079321">[HTML]</a> </li>
-        <li>Stanev, T. K.; Liu, P.; Zeng, H.; Lenferink, E. J.; <b>Murthy, A. A.</b>; Speiser, N.; Watanabe, K.; Taniguchi, T.; Dravid, V. P.; Stern, N. P., Direct Patterning of Optoelectronic Nanostructures using Encapsulated Layered Transition Metal Dichalcogenides. ACS App. Mater. Interfaces, 14 (20), <b>2022</b>, 23775–23784 <a href="https://pubs.acs.org/doi/abs/10.1021/acsami.2c03652">[HTML]</a></li>
-        <li>Lee, J. Y.; Sung, Z; <b>Murthy, A. A.</b>; Reagor, M; Grassellino, A.; Romanenko, A., Discovery of Nb hydride precipitates in superconducting qubits. arXiv preprint arXiv:2108.10385, <b>2021</b> <a href="https://arxiv.org/abs/2108.10385">[HTML]</a></li>
-        <li><b>Murthy, A. A.</b>*; Ribet, S. M.*; Roth, E. W.; dos Reis, R.; Dravid, V. P., Imaging Hard-Soft Interfaces in Low-Dimensional  Nanocomposites with Electron Microscopy. [invited review]. <i>Materials Today</i> 50, <b>2021</b>, 100-115 <a href="https://www.sciencedirect.com/science/article/pii/S1369702121001632">[HTML]</a></li>
-        <li><b>Murthy, A. A.</b>; Stanev, T. K.; Ribet, S. M.; Watanabe, K.; Taniguchi, T.; Stern, N. P.; dos Reis, R.; Dravid, V. P., Spatial Mapping of Electrostatic Fields across 2D Heterostructures. <i>Nano Lett.</i> 21 (17), <b>2021</b>, 7131-7137 <a href="https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.1c01636">[HTML]</a></li>
-        <li>Amsterdam, S. H.; Stanev, T. K; Wang, L.; Zhou, Q.; Irgen-Gioro, S.; Padgaonkar, S.; <b>Murthy, A. A.</b>; Sangwan, V. K.; Dravid, V.P.; Weiss, E. A.; Darancet, P.; Chan, M. K. Y.; Hersam, M. C.; Stern, N. P.; Marks, T. J., Mechanistic Investigation of Molybdenum Disulfide Defect Photoluminescence Quenching by Adsorbed Metallophthalocyanines. <i>J. Am. Chem. Soc.</i> 143 (41), <b>2021</b>, 17153-17161 <a href="https://pubs.acs.org/doi/abs/10.1021/jacs.1c07795">[HTML]</a></li>
-        <li>Dereshgi, S. A.; Larciprete, M. C.; Centini, M.; <b>Murthy, A. A.</b>; Tang, K.; Wu, J.; Dravid, V. P.; Aydin, K., Tuning of Optical Phonons in &alpha;-MoO<sub>3</sub>–VO<sub>2</sub> Multilayers, <i>ACS App. Mater. Interfaces</i>, 13 (41), <b>2021</b>, 48981-48987 <a href="https://pubs.acs.org/doi/abs/10.1021/acsami.1c12320">[HTML]</a></li>
-        <li>LaMountain, T.; Nelson, J.; Lenferink, E. J.; Amsterdam, S. H.; <b>Murthy, A. A.</b>; Marks, T. J.; Dravid, V.P.; Hersam, M. C.; Stern, N. P., Valley-selective Optical Stark Effect of Exciton-Polaritons in a Monolayer Semiconductor. <i>Nat. Commun.</i> 12 (1), <b>2021</b>, 1-7 <a href="https://www.nature.com/articles/s41467-021-24764-8">[HTML]</a></li>
-        <li>DiStefano, J. G.; <b>Murthy, A. A.</b>; Lescott, C. J.; dos Reis, R.; Li, Y.; Dravid, V.P., Structural defects in transition metal dichalcogenide core-shell architectures. <i>App. Phys. Lett.</i> 118 (22), <b>2021</b>, 223103 <a href="https://aip.scitation.org/doi/abs/10.1063/5.0049121">[HTML]</a></li>
-        <li>DiStefano, J. G.; <b>Murthy, A. A.</b>; Hao, S.; dos Reis, R.; Wolverton, C.; Dravid, V.P., Au@MoS<sub>2</sub>@WS<sub>2</sub> Topology of Transition Metal Dichalcogenides: The Case of the Core-Shell Architecture.[invited review] <i>Nanoscale</i> 12 (47), <b>2020</b>, 23897-23919 <a href="https://pubs.rsc.org/en/content/articlelanding/2020/nr/d0nr06660e/unauth">[HTML]</a></li>
-        <li><b>Murthy, A. A.</b>; Stanev, T. K.; dos Reis, R.; Hao, S.; Wolverton, C.;  Stern, N. P.; Dravid, V. P., Direct Visualization of Electric Field induced Structural Dynamics in Monolayer Transition Metal Dichalcogenides. <i>ACS Nano</i>, 14 (2), <b>2020</b>, 1569-1576 <a href="https://pubs.acs.org/doi/abs/10.1021/acsnano.9b06581">[HTML]</a></li>
-        <li>DiStefano, J. G.; <b>Murthy, A. A.</b>; Lescott, C. J.; dos Reis, R.; Li, Y.; Dravid, V.P., Au@MoS<sub>2</sub>@WS<sub>2</sub> Core–Shell Architectures: Combining Vapor Phase and Solution-Based Approaches. <i>J. Phys. Chem. C</i> 124 (4), <b>2020</b>, 2627-2633 <a href="https://pubs.acs.org/doi/abs/10.1021/acs.jpcc.9b11365">[HTML]</a></li>
-        <li>Dereshgi, S. A.; Folland, T. G.; <b>Murthy, A. A.</b>; Song, X.; Tanriover, I.; Dravid, V. P.; Caldwell, J. D.; Aydin, K., Lithography-Free, Planar IR Polarization Filters and Converters via Biaxial Phonons in &alpha;-MoO<sub>3</sub> Flakes Integrated into Fabry-Perot Cavities, <i>Nat. Commun.</i>, 11 (1), <b>2020</b>, 1-9 <a href="https://www.nature.com/articles/s41467-020-19499-x">[HTML]</a></li>
-        <li>Wei, C.; Dereshgi, S. A.; Song, X.; <b>Murthy, A. A.</b>; Dravid, V. P.; Aydin, K.; Cao, T., Polarization Reflector/Color Filter at Visible Frequencies via Anisotropic &alpha;-MoO<sub>3</sub>. <i>Adv. Opt. Mater.</i>, <b>2020</b>, 2000088 <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/adom.202000088">[HTML]</a></li>
-        <li>Li, Y.; <b>Murthy, A. A.</b>; DiStefano, J. G.; Jung, H. J.; Palacios, E.; Hao, S.; Wolverton, C.; Aydin, K.; Chen, X.; Dravid, V.P., MoS<sub>2</sub>-capped Cux Nanocrystals: A New Route for Broadband Photodetection with Transition Metal Dichalcogenides, <i>Mater. Horiz.</i> 6 (3), <b>2019</b>, 587-594 <a href="https://pubs.rsc.org/en/content/articlehtml/2018/mh/c8mh00809d">[HTML]</a></li>
-        <li><b>Murthy, A. A.</b>*; Yasaei, P.*; Xu, Y.; dos Reis, R.; Shekhawat, G. S.; Dravid, V. P., Spatial Mapping of Hot-Spots across Interfaces in Monolayer Transition Metal Dichalcogenides, <i>Adv. Mater.</i>, <b>2019</b>, 31, 1808244 <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/adma.201808244">[HTML]</a></li>
-        <li>Li, Y.; Moy, E. C.; <b>Murthy, A. A.</b>; Hao, S.; Cain, J. D.; Hanson, E. D.; DiStefano, J. G.; Chae, W. H.; Li, Q.; Wolverton, C.; Chen, X.; Dravid, V. P., Large-Scale Fabrication of MoS2 Ribbons and Their Light-Induced Electronic/Thermal Properties: Dichotomies in the Structural and Defect Engineering. <i>Adv. Funct. Mater.</i>, 28 (13), <b>2018</b>, 1704863 <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/adfm.201704863">[HTML]</a></li>
-        <li><b>Murthy, A. A.</b>; Stanev, T. K.; Cain, J. D.; Hao, S.; Wolverton, C.;  Stern, N. P.; Dravid, V. P., Intrinsic transport in 2D heterostructures mediated through h-BN tunneling contacts. <i>Nano Lett.</i>, 18 (5), <b>2018</b>, 2990-2998 <a href="https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.8b00444">[HTML]</a></li>
-        <li><b>Murthy, A. A.</b>*; Li, Y.*; Palacios, E.; Li, Q.; Hao, S.; Wolverton, C.; Aydin, K.; Chen, X.; Dravid, V.P., Optically active 1D MoS<sub>2</sub> nano-belts. <i>ACS App. Mater. Interfaces</i>. 10 (8), <b>2018</b>, 6799-6804 <a href="https://pubs.acs.org/doi/abs/10.1021/acsami.7b16892">[HTML]</a></li>
-        <li>Li, Y.; Hao, S.; DiStefano, J. G.; <b>Murthy, A. A.</b>; Hanson, E. D.; Xu, Y.; Wolverton, C.; Chen, X.; Dravid, V.P., Site-Specific Positioning and Patterning of MoS<sub>2</sub> Monolayers - The Role of Au Seeding. <i>ACS Nano</i> 12 (9), <b>2018</b>, 8970-8976 <a href="https://pubs.acs.org/doi/abs/10.1021/acsnano.8b02409">[HTML]</a></li>
-        <li>Li, Y.; Majewski, M. B.; Islam, S. M.; <b>Murthy, A. A.</b>; DiStefano, J. G.; Hanson, E. D.; Li, Q.; Kanatzidis, M. G.; Wasielewski, M. R.; Chen, X.; Dravid, V. P., Morphological Engineering of Winged Au@MoS<sub>2</sub> Heterostructures for Electrocatalytic Hydrogen Evolution. <i>Nano Lett.</i> 18 (11), <b>2018</b>, 7104-7110 <a href="https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.8b03109">[HTML]</a></li>
-        <li>DiStefano, J. G.; Li, Y.; Jung, H. J.; Hao, S.; <b>Murthy, A. A.</b>; Zhang, X.; Wolverton, C.; Dravid, V.P., Nanoparticle@MoS<sub>2</sub> Core-Shell Architecture: Role of the Core Material. <i>Chem. Mater.</i> 30 (14), <b>2018</b>, 4675-4682 <a href="https://pubs.acs.org/doi/abs/10.1021/acs.chemmater.8b01333">[HTML]</a></li>
-        <li>Islam, S. M., Sangwan, V. K., Li, Y., Kang, J., Zhang, X., He, Y., Zhao, J., <b>Murthy, A. A.</b>, Ma, S., Dravid, V. P., Hersam, M. C., Kanatzidis, M. G., Abrupt Thermal Shock of (NH<sub>4</sub>)<sub>2</sub>Mo<sub>3</sub>S<sub>13</sub> Leads to Ultrafast Synthesis of Porous Ensembles of MoS<sub>2</sub> Nanocrystals for High Gain Photodetectors. <i>ACS App. Mater. Interfaces</i> 10 (44), <b>2018</b>, 38193-38200 <a href="https://pubs.acs.org/doi/10.1021/acsami.8b12406">[HTML]</a></li>
-        <li>Chae, W. H.; Cain, J. D.; Hanson, E. D.; <b>Murthy, A. A.</b>; Dravid, V. P., Substrate-Induced Strain and Charge Doping in CVD-Grown Monolayer MoS<sub>2</sub>. <i>App. Phys. Lett.</i> 111 (14) <b>2017</b>: 143106 <a href="https://aip.scitation.org/doi/abs/10.1063/1.4998284">[HTML]</a></li>
-        <li>Li, Y.; DiStefano, J. G.; <b>Murthy, A. A.</b>; Cain, J. D.; Hanson, E. D.; Hao, S.; Li, Q.; Castro, F. C.; Chen, X.; Dravid, V. P., Plasmon-Induced Interfacial Charge-Transfer Transition in Au@MoS<sub>2</sub> Heterostructures for Superior Plasmonic Photodetectors. <i>ACS Nano</i> 11 (10), <b>2017</b>, 10321-10329 <a href="https://pubs.acs.org/doi/abs/10.1021/acsnano.7b05071">[HTML]</a></li>
-        <li>Hanson, E. D.; Lajaunie, L.; Hao, S.; Myers, B. D.; Shi, F.; <b>Murthy, A. A.</b>; Wolverton, C.; Arenal, R.; Dravid, V. P., Systematic Study of Oxygen Vacancy Tunable Transport Properties of Few-Layer MoO<sub>3-x</sub> Enabled by Vapor-Based Synthesis. <i>Adv. Funct. Mater.</i> 27 (17), <b>2017</b> <a href="https://onlinelibrary.wiley.com/doi/abs/10.1002/adfm.201605380">[HTML]</a></li>
-        <li>Li, Y.; Cain, J. D.; Hanson, E. D.; <b><b>Murthy, A. A.</b></b>; Hao, S.; Shi, F.; Li, Q.; Wolverton, C.; Chen, X.; Dravid, V. P., Au@MoS<sub>2</sub> Core-Shell Heterostructures with Strong Light-Matter Interactions. <i>Nano Lett.</i> 16 (12), <b>2016</b>, 7696-7702. <a href="https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.6b03764">[HTML]</a></li>
-        * denotes equal contribution
-      </ol>
+    <div className="pubPage">
+      <div className="pubTop">
+        <h1>Publications</h1>
+        <p className="pubMeta">
+          {published.length} peer-reviewed articles and {preprints.length}{" "}
+          preprints
+        </p>
+      </div>
+      <div className="pubToolbar">
+        <input
+          className="pubSearch"
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search by title, author, journal or year"
+          aria-label="Search publications"
+        />
+        <a
+          className="siteBtn outline"
+          href={SCHOLAR}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Google Scholar
+        </a>
+      </div>
+      <PubSection
+        title="Published Peer-Reviewed Articles"
+        entries={pub}
+        query={query}
+      />
+      <PubSection title="Preprints" entries={pre} query={query} />
+      <p className="pubNote">* denotes equal contribution</p>
     </div>
   );
 };

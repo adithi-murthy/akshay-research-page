@@ -1,6 +1,6 @@
 const Research1Text = (
   <div>
-    <h1>Investigating Structural Dynamics:</h1>
+    <h1>Investigating Structural Dynamics</h1>
     <p className = "individualResearchBody">
       Systematic improvements in the lifetime of quantum states necessitates a 
       holistic understanding of material structure. Through the use of advanced 
@@ -29,6 +29,26 @@ const Research1Publication1 = (
     </div>
 );
 
+const Research1Publication3 = (
+  <div>
+    Sung, Z.; Bafia, D.; Cano, A.; <b>Murthy, A. A.</b>; Lee, J.; Reagor, M. J.;
+    Rubio-Zuazo, J.; Grassellino, A.; Romanenko, A., Formation of niobium hydride
+    precipitates in superconducting qubits. <i>Phys. Rev. Mater.</i> 10 (1),{" "}
+    <b>2026</b>, 016201{" "}
+    <a href="https://doi.org/10.1103/mgnw-kjps">[HTML]</a>
+  </div>
+);
+
+const Research1Publication4 = (
+  <div>
+    Sung, Z. H.; Cano, A.; <b>Murthy, A. A.</b>; Karapetrova, E.; Lee, J.;
+    Martinello, M.; Grassellino, A.; Romanenko, A., First Direct Observation of
+    Nanometer Size Hydride Precipitations on Superconducting Niobium.{" "}
+    <i>Sci. Reports</i> 14 (1), <b>2024</b>, 26916{" "}
+    <a href="https://www.nature.com/articles/s41598-024-77905-6">[HTML]</a>
+  </div>
+);
+
 const Research1Publication2 = (
   <div>
     <b>Murthy, A. A.</b>; Das, P. M.; Ribet, S. M.; Kopas, C.; Lee, J.; Reagor,
@@ -41,4 +61,10 @@ const Research1Publication2 = (
   </div>
 );
 
-export { Research1Text, Research1Publication1, Research1Publication2};
+export {
+  Research1Text,
+  Research1Publication1,
+  Research1Publication2,
+  Research1Publication3,
+  Research1Publication4,
+};

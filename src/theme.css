@@ -1,0 +1,241 @@
+/* ------------------------------------------------------------------
+   Global theme: design tokens, light and dark palettes, shared components.
+   Loaded after the MDB stylesheet so these rules win.
+------------------------------------------------------------------- */
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f4f6fa;
+  --surface: #ffffff;
+  --text: #25303b;
+  --heading: #14202b;
+  --muted: #55626f;
+  --border: #e1e6ed;
+  --accent: #12467f;
+  --accent-hover: #0c3562;
+  --on-accent: #ffffff;
+  --link: #12467f;
+  --tag-bg: #e8f0fa;
+  --nav-bg: #1b2430;
+  --media-bg: #ffffff;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 4px 14px rgba(16, 24, 40, 0.07);
+  --shadow-hover: 0 2px 4px rgba(16, 24, 40, 0.08),
+    0 12px 28px rgba(16, 24, 40, 0.14);
+  --radius: 14px;
+}
+
+[data-theme="dark"] {
+  --bg: #0f141b;
+  --bg-alt: #131a23;
+  --surface: #18212c;
+  --text: #d9dee5;
+  --heading: #f1f4f8;
+  --muted: #9ba7b5;
+  --border: #2a3544;
+  --accent: #7ab8ff;
+  --accent-hover: #a5cfff;
+  --on-accent: #0b1522;
+  --link: #8fc5ff;
+  --tag-bg: #1f3350;
+  --nav-bg: #0a0e14;
+  --media-bg: #ffffff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.5), 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+html {
+  color-scheme: light;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-size: 16px;
+  line-height: 1.65;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--heading);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+p,
+li {
+  color: inherit;
+}
+
+a {
+  color: var(--link);
+}
+a:hover {
+  color: var(--accent-hover);
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ---------- Layout helpers ---------- */
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.section {
+  padding: 72px 0;
+  scroll-margin-top: 56px;
+}
+.section.alt {
+  background: var(--bg-alt);
+}
+.headers {
+  margin: 0 0 40px 0;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.headers::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin: 14px auto 0 auto;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* ---------- Buttons ---------- */
+.siteBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1.5px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent) !important;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.siteBtn:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+.siteBtn.outline {
+  background: transparent;
+  color: var(--accent) !important;
+}
+.siteBtn.outline:hover {
+  background: var(--accent);
+  color: var(--on-accent) !important;
+}
+.textLink {
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--link);
+}
+.textLink:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Navbar, hero, theme toggle ---------- */
+.navbar.bg-dark,
+.bg-dark {
+  background-color: var(--nav-bg) !important;
+}
+.hashlink {
+  margin: 0 0.75rem;
+}
+.hashlink.active {
+  color: #ffffff;
+  border-bottom: 2px solid #ffffff;
+}
+.hashlink.active .nav-link,
+.hashlink .nav-link:hover {
+  color: #ffffff;
+}
+.themeToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-left: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 10px;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.themeToggle:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.themeToggle svg {
+  width: 18px;
+  height: 18px;
+}
+.siteHero .mask {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.7) 100%
+  ) !important;
+}
+.siteHero h1 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+.siteHero h4,
+.siteHero h2 {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 400;
+}
+.siteHero .btn-outline-light {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  border-radius: 10px;
+}
+
+/* ---------- Dropdown ---------- */
+#dropdownItems {
+  background-color: var(--nav-bg);
+}
+
+/* ---------- Footer ---------- */
+#footerText {
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding: 52px 0;
+  }
+  .headers {
+    font-size: 1.7rem;
+    margin-bottom: 28px;
+  }
+  .hashlink {
+    margin: 0.4rem 0.75rem;
+  }
+  .themeToggle {
+    margin: 0.5rem 0.75rem;
+  }
+}

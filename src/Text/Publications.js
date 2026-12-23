@@ -1,9 +1,44 @@
-export const Publication1 = "Systematic Improvements in Transmon Qubit Coherence Enabled by Niobium Surface Encapsulation"
-export const Publication1Description = "We present a novel transmon qubit fabrication technique that yields 2-5x improvements in T1 coherence times. We fabricate these devices using an encapsulation strategy that involves passivating the surface of niobium and thereby preventing the formation of its lossy surface oxide. This new approach preserves fabrication and scalable manufacturability thanks to the compatibility with silicon processes. Our comparative structural and chemical analysis suggests that amorphous niobium oxides may induce higher losses compared to other amorphous oxides. "
-export const Publication1Link = "https://www.nature.com/articles/s41534-024-00840-x"
-export const Publication2 = "Developing a Chemical and Structural Understanding of the Surface Oxide in a Niobium Superconducting Qubit"
-export const Publication2Description = "Superconducting thin films of niobium have been extensively employed in transmon qubit architectures. Although these architectures have demonstrated improvements in recent years, further improvements in performance through materials engineering will aid in large-scale deployment. Here, we use information retrieved from secondary ion mass spectrometry and electron microscopy to conduct a detailed assessment of the surface oxide that forms in ambient conditions for transmon test qubit devices patterned from a niobium film. Our findings suggest that oxygen vacancies likely serve as a decoherence mechanism in quantum systems."
-export const Publication2Link = "https://doi.org/10.1021/acsnano.2c07913"
-export const Publication3 = "TOF-SIMS analysis of decoherence sources in superconducting qubits"
-export const Publication3Description = "Superconducting qubits have emerged as a potentially foundational platform technology for addressing complex computational problems deemed intractable with classical computing. Despite recent advances enabling multiqubit designs that exhibit coherence lifetimes on the order of hundreds of μs, material quality and interfacial structures continue to curb device performance. In this study we identify the presence of various impurities distributed throughout these devices. Additionally, we hypothesize the source of such impurities in these structures in an effort to intelligently fabricate superconducting qubits and extend coherence times moving forward."
-export const Publication3Link = "https://aip.scitation.org/doi/full/10.1063/5.0079321"
+// Featured publications shown on the home page, newest first.
+// image keys map to the imports in Screens/Publications.js
+export const FeaturedPublications = [
+  {
+    image: "qubitVariations",
+    id: "qubit-to-qubit-variations",
+    venue: "Applied Physics Reviews, 2026",
+    title: "Identifying materials-level sources of performance variation in superconducting transmon qubits",
+    description: "A coordinated blind study of 22 transmon qubits tracks the structural, chemical, and physical differences between qubits on a single chip. The only three materials-level variations found to correlate with the spread in coherence are sidewall angle, trench depth, and surface oxide thickness. Magnetic flux penetration imaging and near-field THz spectroscopy emerge as potential proxies for predicting qubit performance.",
+    link: "https://doi.org/10.1063/5.0299931",
+  },
+  {
+    image: "hydrideAFM",
+    id: "niobium-hydrides",
+    venue: "Physical Review Materials, 2026",
+    title: "Formation of niobium hydride precipitates in superconducting qubits",
+    description: "Atomic force microscopy reveals topographical features that form on niobium films at cryogenic temperatures but are absent at room temperature, evidence of non-superconducting niobium hydride precipitates. Raising the free hydrogen concentration in cavity walls by roughly a factor of 2.5 cuts the low-field quality factor nearly ten-fold.",
+    link: "https://doi.org/10.1103/mgnw-kjps",
+  },
+  {
+    image: "encapsulation",
+    id: "surface-encapsulation",
+    venue: "npj Quantum Information, 2024",
+    title: "Systematic Improvements in Transmon Qubit Coherence Enabled by Niobium Surface Encapsulation",
+    description: "Encapsulating niobium passivates its surface and prevents the lossy surface oxide from forming, yielding transmon qubits with 2-5x improvements in T1 coherence times. The approach is compatible with silicon processes and scalable manufacturing, and our analysis suggests amorphous niobium oxides may induce higher losses than other amorphous oxides.",
+    link: "https://www.nature.com/articles/s41534-024-00840-x",
+  },
+  {
+    image: "RDF",
+    id: "surface-oxide",
+    venue: "ACS Nano, 2022",
+    title: "Developing a Chemical and Structural Understanding of the Surface Oxide in a Niobium Superconducting Qubit",
+    description: "Secondary ion mass spectrometry and electron microscopy give a detailed assessment of the surface oxide that forms in ambient conditions on niobium transmon test devices. Our findings suggest that oxygen vacancies likely serve as a decoherence mechanism in quantum systems.",
+    link: "https://doi.org/10.1021/acsnano.2c07913",
+  },
+  {
+    image: "SIMS",
+    id: "tof-sims",
+    venue: "Applied Physics Letters, 2022",
+    title: "TOF-SIMS analysis of decoherence sources in superconducting qubits",
+    description: "Despite multiqubit designs with coherence lifetimes on the order of hundreds of \u03bcs, material quality and interfacial structures continue to curb device performance. We identify impurities distributed throughout these devices and hypothesize their sources, to guide the fabrication of longer-lived superconducting qubits.",
+    link: "https://aip.scitation.org/doi/full/10.1063/5.0079321",
+  },
+];

@@ -1,77 +1,91 @@
 /* Container for the whole page */
 .research-container {
-    max-width: 900px;
-    margin: 60px auto; /* Centers the content without using 41% margins */
-    padding: 0 40px;
-    font-family: 'Inter', -apple-system, sans-serif;
-    color: #2d3436;
-    line-height: 1.8;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 64px 24px 80px 24px;
+  color: var(--text);
+  line-height: 1.8;
 }
 
-/* Header Styling */
+/* Header styling: same heading treatment as the rest of the site */
 #researchGroupHeader {
-    font-size: 2.5rem;
-    color: #002c5f; /* Deep Navy */
-    border-bottom: 3px solid #002c5f;
-    display: inline-block;
-    margin-bottom: 30px;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--heading);
+  margin: 0 0 26px 0;
+}
+#researchGroupHeader::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: var(--accent);
 }
 
-/* Mission section styling */
 .lead-text {
-    font-size: 1.2rem;
-    font-weight: 500;
-    color: #444;
+  font-size: 1.05rem;
+  color: var(--text);
 }
 
-/* Question list styling */
+.role-section p {
+  margin-bottom: 1.2rem;
+}
+
+/* Question list: sits inside the text flow, no box */
 .mission-list {
-    background-color: #f1f4f8;
-    padding: 30px 40px 30px 50px;
-    border-radius: 12px;
-    border-left: 5px solid #002c5f;
-    list-style-type: none;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.4rem 0;
 }
-
 .mission-list li {
-    margin-bottom: 15px;
-    position: relative;
+  position: relative;
+  padding-left: 1.4em;
+  margin-bottom: 0.6rem;
+  color: var(--text);
 }
-
 .mission-list li::before {
-    content: "•";
-    color: #002c5f;
-    font-weight: bold;
-    display: inline-block;
-    width: 1em;
-    margin-left: -1em;
+  content: "";
+  position: absolute;
+  left: 0.25em;
+  top: 0.75em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
-/* Contact CTA section */
+/* Contact CTA */
 .contact-cta {
-    margin-top: 60px;
-    text-align: center;
-    padding: 20px;
-    background: linear-gradient(90deg, #002855 0%, #41B6E6 100%);
-    color: white;
-    border-radius: 8px;
-    transition: transform 160ms ease, box-shadow 160ms ease;
-    box-shadow: 0 6px 18px rgba(2,36,71,0.12);
+  display: block;
+  margin-top: 56px;
+  text-align: center;
+  padding: 22px;
+  background: linear-gradient(90deg, #002855 0%, #1f7fb5 100%);
+  color: #ffffff !important;
+  text-decoration: none;
+  border-radius: 12px;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  box-shadow: 0 6px 18px rgba(2, 36, 71, 0.18);
 }
-
+.contact-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(2, 36, 71, 0.28);
+}
 .contact-cta h5 {
-    margin: 0;
-    font-size: 1.1rem;
-    letter-spacing: 0.5px;
+  margin: 0;
+  font-size: 1.1rem;
+  letter-spacing: 0.3px;
+  color: #ffffff;
 }
 
-/* Responsive fixes */
 @media (max-width: 768px) {
-    .research-container {
-        margin: 20px auto;
-        padding: 0 20px;
-    }
-    #researchGroupHeader {
-        font-size: 2rem;
-    }
+  .research-container {
+    padding: 36px 20px 56px 20px;
+  }
+  #researchGroupHeader {
+    font-size: 1.7rem;
+  }
 }

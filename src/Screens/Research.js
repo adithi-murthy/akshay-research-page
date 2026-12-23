@@ -1,15 +1,4 @@
 import React from "react";
-import {
-  MDBCard,
-  MDBCardImage,
-  MDBCardBody,
-  MDBCardTitle,
-  MDBCardText,
-  MDBCardGroup,
-  MDBCardFooter,
-  MDBBtn,
-  MDBRipple,
-} from "mdb-react-ui-kit";
 import Figure1 from "../assets/Figure1.jpeg";
 import Figure2 from "../assets/Figure2.jpeg";
 import Figure3 from "../assets/Figure3.png";
@@ -23,135 +12,51 @@ import {
   ResearchIntro,
 } from "../Text/Research";
 import "./Research.css";
+
+const topics = [
+  {
+    title: Research1,
+    description: Research1Description,
+    image: Figure1,
+    href: "/investigating-structural-dynamics",
+  },
+  {
+    title: Research2,
+    description: Research2Description,
+    image: Figure2,
+    href: "/identifying-chemical-impurities",
+  },
+  {
+    title: Research3,
+    description: Research3Description,
+    image: Figure3,
+    href: "/probing-quantum-phenomena",
+  },
+];
+
 const Research = (
   <>
     <h1 className="headers">Research</h1>
-    <div id="researchIntro">{ResearchIntro}</div>
-    <MDBCardGroup id="researchID">
-      <MDBCard style={{ margin: "0% 2% 5% 2%" }}>
-        <a href="/investigating-structural-dynamics">
-          <MDBCardTitle
-            style={{
-              textAlign: "center",
-              margin: "8% 4% 8% 4%",
-              color: "#4F4F4F",
-            }}
-          >
-            {Research1}
-          </MDBCardTitle>
-          <MDBRipple
-            rippleColor="light"
-            rippleTag="div"
-            className="bg-image hover-overlay"
-            style={{ display: "block" }}
-          >
-            <MDBCardImage
-              src={Figure1}
-              alt="Investigating-Structural-Dynamics"
-              className="researchCardImage"
-              id="structureImg"
-            />
-            <a>
-              <div
-                className="mask"
-                style={{ backgroundColor: "rgba(251, 251, 251, 0.25)" }}
-              ></div>
-            </a>
-          </MDBRipple>
-        </a>
-        <MDBCardBody style={{ textAlign: "center" }}>
-          <MDBCardText>{Research1Description}</MDBCardText>
-          <MDBCardFooter>
-            <MDBBtn
-              href="/investigating-structural-dynamics"
-              id="readMoreButton"
-            >
-              Read More
-            </MDBBtn>
-          </MDBCardFooter>
-        </MDBCardBody>
-      </MDBCard>
-
-      <MDBCard style={{ margin: "0% 2% 5% 0%" }}>
-        <a href="identifying-chemical-impurities">
-          <MDBCardTitle
-            style={{
-              textAlign: "center",
-              margin: "8% 4% 8% 4%",
-              color: "#4F4F4F",
-            }}
-          >
-            {Research2}
-          </MDBCardTitle>
-          <MDBRipple
-            rippleColor="light"
-            rippleTag="div"
-            className="bg-image hover-overlay"
-            style={{ display: "block" }}
-          >
-            <MDBCardImage
-              src={Figure2}
-              alt="Identifying-Chemical-Impurities"
-              className="researchCardImage"
-              id="impuritiesImg"
-            />
-            <a>
-              <div
-                className="mask"
-                style={{ backgroundColor: "rgba(251, 251, 251, 0.25)" }}
-              ></div>
-            </a>
-          </MDBRipple>
-        </a>
-        <MDBCardBody style={{ textAlign: "center" }}>
-          <MDBCardText>{Research2Description}</MDBCardText>
-          <MDBCardFooter>
-            <MDBBtn href="identifying-chemical-impurities" id="readMoreButton">
-              Read More
-            </MDBBtn>
-          </MDBCardFooter>
-        </MDBCardBody>
-      </MDBCard>
-      <MDBCard style={{ margin: "0% 2% 5% 0%" }}>
-        <a href="/probing-quantum-phenomena">
-          <MDBCardTitle
-            style={{
-              textAlign: "center",
-              margin: "8% 4% 20% 4%",
-              color: "#4F4F4F",
-            }}
-          >
-            {Research3}
-          </MDBCardTitle>
-          <MDBRipple
-            rippleColor="light"
-            rippleTag="div"
-            className="bg-image hover-overlay"
-            style={{ display: "block" }}
-          >
-            <MDBCardImage
-              href="/probing-quantum-phenomena"
-              src={Figure3}
-              alt="probing-quantum-phenomena"
-              id="propertiesImg"
-              className="researchCardImage"
-            />
-            <div
-              className="mask"
-              style={{ backgroundColor: "rgba(251, 251, 251, 0.25)" }}
-            ></div>
-          </MDBRipple>
-        </a>
-        <MDBCardBody style={{ textAlign: "center" }}>
-          <MDBCardText id="propertiesText">{Research3Description}</MDBCardText>
-          <MDBCardFooter>
-            <MDBBtn href="/probing-quantum-phenomena" id="readMoreButton">
-              Read More
-            </MDBBtn>
-          </MDBCardFooter>
-        </MDBCardBody>
-      </MDBCard>
-    </MDBCardGroup>
+    <p id="researchIntro">{ResearchIntro}</p>
+    <div className="researchGrid">
+      {topics.map((t) => (
+        <article className="researchCard" key={t.href}>
+          <div className="researchCardMedia">
+            <img src={t.image} alt={t.title} />
+          </div>
+          <div className="researchCardBody">
+            <h3>
+              <a href={t.href} className="researchCardTitle stretched-link">
+                {t.title}
+              </a>
+            </h3>
+            <p>{t.description}</p>
+            <span className="readMore">Read more &rarr;</span>
+          </div>
+        </article>
+      ))}
+    </div>
   </>
 );
+
 export default Research;

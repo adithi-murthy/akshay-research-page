@@ -1,89 +1,150 @@
+/* Research topic pages: figure on the left, text on the right */
 .researchDiv {
-  display: flex;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 64px 24px 32px 24px;
 }
 
-#research1Figure {
-  margin: 5% 5% 3% 12%;
-  height: auto;
-  max-width: 35%;
-}
-
-#research1Text {
-  margin: 5% 5% 0% 0%;
-  height: auto;
-  max-width: 50%;
-}
-
-#research2Figure {
-  margin: 5% 0% 0% 5%;
-  height: auto;
-  max-width: 30%;
-}
-
-#research2Text {
-  margin: 5% 8% 0% 5%;
-  height: auto;
-  max-width: 50%;
-}
-
+#research1Figure,
+#research2Figure,
 #research3Figure {
-  margin: 5% 5% 3% 15%;
+  width: 100%;
   height: auto;
-  max-width: 25%;
+  max-width: none;
+  margin: 0;
+  padding: 14px;
+  background: var(--media-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
+#research1Text,
+#research2Text,
 #research3Text {
-  margin: 5% 12% 0% 0%;
-  height: auto;
-  max-width: 50%;
+  max-width: none;
+  margin: 0;
+}
+#research1Text h1,
+#research2Text h1,
+#research3Text h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 18px 0;
+}
+.individualResearchBody {
+  font-size: 1.05rem;
+  line-height: 1.75;
 }
 
 .relatedPublications {
-  margin: 2.5% 5% 0% 5%;
+  max-width: 1100px;
+  margin: 24px auto 28px auto;
+  padding: 28px 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.relatedPublications h3 {
+  font-size: 1.2rem;
+  margin: 0 0 14px 0;
+}
+.relatedPublications ol {
+  margin: 0;
+  padding-left: 1.3rem;
+  font-size: 0.95rem;
+}
+.relatedPublications li {
+  margin-bottom: 12px;
+  line-height: 1.55;
+}
+.relatedPublications a {
+  font-weight: 600;
+  text-decoration: none;
+}
+.relatedPublications a:hover {
+  text-decoration: underline;
 }
 
-@media only screen and (max-width: 1060px) {
-  #research1Figure {
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    max-width: 80%;
-  }
-  #research1Text {
-    max-width: 100%;
-    text-align: center;
-    margin: 10% 5% 0% 5%;
-  }
-  #research2Figure {
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    max-width: 80%;
-  }
-  #research2Text {
-    max-width: 100%;
-    text-align: center;
-    margin: 10% 5% 0% 5%;
-  }
-  #research3Figure {
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    max-width: 100%;
-  }
-  #research3Text {
-    max-width: 100%;
-    text-align: center;
-    margin: 10% 5% 0% 5%;
-  }
+@media (max-width: 900px) {
   .researchDiv {
-    display: block;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 40px;
   }
   .relatedPublications {
-    margin: 10% 5% 0% 5%;
+    margin: 16px 16px 48px 16px;
+    padding: 22px;
   }
-  .individualResearchBody {
+}
+
+/* Previous / next topic links */
+.topicNav {
+  max-width: 1100px;
+  margin: 0 auto 72px auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+.topicNavSide.right {
+  text-align: right;
+}
+.topicNavCard {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 100%;
+  padding: 14px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  text-align: left;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.topicNavSide.right .topicNavCard {
+  text-align: right;
+}
+.topicNavCard:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.topicNavLabel {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.topicNavTitle {
+  font-weight: 600;
+  color: var(--heading);
+}
+.topicNavAll {
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.topicNavAll:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .topicNav {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .topicNavSide.right,
+  .topicNavSide.right .topicNavCard {
     text-align: left;
+  }
+  .topicNavAll {
+    order: 3;
   }
 }

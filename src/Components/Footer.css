@@ -35,3 +35,20 @@
         max-width: 70%;
     }
 }
+
+.footerLinks {
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+.footerLinks a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  margin: 0 8px;
+}
+.footerLinks a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+.footerLinks span {
+  color: rgba(255, 255, 255, 0.4);
+}

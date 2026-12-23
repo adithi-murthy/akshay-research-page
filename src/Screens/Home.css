@@ -1,119 +1,178 @@
-.overallDiv {
-  display: flex;
-  align-items: flex-start;
-}
-.aboutMeDiv {
-  display: flex;
-  align-items: flex-start;
-  margin-top: 5%;
+/* ---------- About ---------- */
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
 }
 #aboutMeImg {
-  margin: 5% 0% 5% 15%;
-  height: auto;
-  max-width: 25%;
+  width: 280px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: var(--shadow-hover);
+  border: 1px solid var(--border);
 }
-#aboutMeText {
-  margin: 5% 5% 0% 5%;
+.aboutName {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px 0;
 }
-#NWImg {
-  margin: 9% 5% 5% 10%;
+.aboutTitle {
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--muted);
+  margin: 0 0 22px 0;
 }
-#NWText {
-  margin-right: 5%;
+.aboutBio {
+  font-size: 1.05rem;
+  margin: 0 0 24px 0;
+  max-width: 62ch;
 }
-#UIUCImg {
-  margin: 7% 5% 0% 10%;
-  max-width: 50%;
+.aboutActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 36px;
 }
-#UIUCText {
-  margin: 13% 5% 0% 0%;
+.socialIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--accent) !important;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
 }
-.headers {
-  margin: 10% 0% 5% 0%;
-  text-align: center;
+.socialIcon:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
 }
-.publicationsDivHome {
-  align-items: flex-start;
-  margin: 7% 0% 0% 15%;
+.pressHeading {
+  font-size: 1.15rem;
+  margin: 0 0 8px 0;
 }
-#googleScholarLogo {
-  margin: 0% 0% 2% 1%;
+.pressList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 62ch;
 }
-@media only screen and (max-width: 1060px) {
-  .overallDiv {
-    display: block;
-  }
-  .publicationsDivHome {
-    margin: 20% 0% 0% 0%;
-  }
-  .aboutMeDiv {
-    display: block;
-  }
-  #about-me {
-    display: block;
-    position: relative;
-    top: -350px;
-    visibility: hidden;
+.pressList li {
+  display: flex;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.45;
+}
+.pressDate {
+  flex: 0 0 72px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding-top: 2px;
+}
+.pressList a {
+  color: var(--link);
+  text-decoration: none;
+}
+.pressList a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Education ---------- */
+.eduGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.eduCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+.eduHead {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.eduLogo {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+}
+.eduLogo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.eduSchool {
+  font-size: 1.2rem;
+  margin: 0 0 2px 0;
+}
+.eduDegree {
+  font-size: 0.98rem;
+}
+.eduYears {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.eduDetails {
+  margin-top: 18px;
+  font-size: 0.95rem;
+}
+.eduDetails p {
+  margin: 0 0 4px 0;
+}
+.educationBullets {
+  margin: 14px 0 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.93rem;
+  color: var(--muted);
+}
+.educationBullets li {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 900px) {
+  .aboutGrid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    justify-items: center;
+    text-align: center;
   }
   #aboutMeImg {
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    max-width: 60%;
+    width: 200px;
+    height: 200px;
   }
-  #aboutMeText {
-    max-width: 100%;
+  .aboutName {
+    font-size: 2rem;
+  }
+  .aboutActions {
     justify-content: center;
-    text-align: center;
   }
-  #education {
-    display: block;
-    position: relative;
-    top: -350px;
-    visibility: hidden;
-  }
-  #NWImg {
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    max-width: 35%;
-  }
-  #NWText {
-    max-width: 75%;
-    text-align: center;
+  .aboutBio,
+  .pressList {
+    text-align: left;
     margin-left: auto;
     margin-right: auto;
   }
-  #UIUCImg {
-    display: block;
-    margin: 7% auto 0% auto;
-    max-width: 35%;
-  }
-  #UIUCText {
-    max-width: 75%;
-    text-align: center;
-    margin: 5% auto 0% auto;
-  }
-  .headers {
-    margin: 15% 0% 10% 0%;
-  }
-  .educationBullets {
-    text-align: left;
-  }
-  .latestPressBullets {
-    text-align: left;
-    margin: 0% 8% 0% 8%;
-  }
-  #research {
-    display: block;
-    position: relative;
-    top: -350px;
-    visibility: hidden;
-  }
-  #publications {
-    display: block;
-    position: relative;
-    top: -350px;
-    visibility: hidden;
+  .eduGrid {
+    grid-template-columns: 1fr;
   }
 }

@@ -38,9 +38,9 @@ const ResearchGroup = () => {
         </p>
       </section>
 
-      <div className="contact-cta">
+      <a className="contact-cta" href="mailto:amurthy@fnal.gov">
         <h5>Please contact me if you are interested in joining our team!</h5>
-      </div>
+      </a>
     </div>
   );
 };

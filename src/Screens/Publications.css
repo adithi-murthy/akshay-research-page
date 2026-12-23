@@ -1,23 +1,69 @@
-#allPublicationsButton {
-  margin: 1% 0% 5% 50%;
+.featuredPub {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: box-shadow 0.25s ease;
 }
-.publicationImages {
-  position: relative;
-  top: 50%;
-  transform: translateY(-50%);
+.featuredPub:hover {
+  box-shadow: var(--shadow-hover);
 }
-.publicationsDiv {
+.featuredPubMedia {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
+  background: var(--media-bg);
+  padding: 14px;
+  min-height: 210px;
+  border-right: 1px solid var(--border);
+}
+.featuredPubMedia img {
+  max-width: 100%;
+  max-height: 230px;
+  object-fit: contain;
+}
+.featuredPubBody {
+  padding: 24px 28px;
+}
+.featuredPubBody h3 {
+  font-size: 1.18rem;
+  margin: 0 0 10px 0;
+}
+.featuredPubBody p {
+  color: var(--muted);
+  font-size: 0.97rem;
+  margin: 0 0 14px 0;
+}
+.venueTag {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pubsActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 36px;
 }
 
-@media only screen and (max-width: 1060px) {
-  .publicationsDiv {
-    display: block;
-    text-align: center;
-    margin-top: 15%;
+@media (max-width: 900px) {
+  .featuredPub {
+    grid-template-columns: 1fr;
   }
-  #allPublicationsButton {
-    margin: 1% 0% 5% 0%;
+  .featuredPubMedia {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
   }
 }
