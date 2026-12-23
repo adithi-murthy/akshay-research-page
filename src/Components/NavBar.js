@@ -3,7 +3,6 @@ import { Nav, Navbar, NavDropdown, Container } from "react-bootstrap";
 import { HashLink } from "react-router-hash-link";
 import { useLocation } from "react-router-dom";
 import backgroundImage from "../assets/background.png";
-import Pdf from "../assets/Murthy_CV.pdf";
 import "./NavBar.css";
 
 const pageLinks = [
@@ -207,17 +206,10 @@ const NavBar = ({ theme, onToggleTheme }) => {
               {isHome ? (
                 <>
                   <h1 className="mb-3">Quantum Microscopy and Spectroscopy</h1>
-                  <h4 className="mb-4">
+                  <h4 className="mb-0">
                     Developing Structure-Processing-Property Relationships in
                     Quantum Materials
                   </h4>
-                  <a
-                    className="btn btn-outline-light btn-lg"
-                    href={Pdf}
-                    role="button"
-                  >
-                    Curriculum vitae
-                  </a>
                 </>
               ) : (
                 <>

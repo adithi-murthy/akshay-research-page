@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "http://aamurthy.com/static/css/main.8dbd55e7.css",
-    "main.js": "http://aamurthy.com/static/js/main.addf5473.js",
+    "main.css": "http://aamurthy.com/static/css/main.1873b944.css",
+    "main.js": "http://aamurthy.com/static/js/main.d3c71791.js",
     "static/js/453.71b58b9f.chunk.js": "http://aamurthy.com/static/js/453.71b58b9f.chunk.js",
     "static/media/Figure1.jpeg": "http://aamurthy.com/static/media/Figure1.087358bc06c448eabc36.jpeg",
     "static/media/encapsulation.png": "http://aamurthy.com/static/media/encapsulation.7e23fc3e3df0b7e51623.png",
@@ -17,12 +17,12 @@
     "static/media/SQMS_logo copy.png": "http://aamurthy.com/static/media/SQMS_logo copy.d913a6b9f1b829b5a859.png",
     "static/media/Northwestern-logo.jpeg": "http://aamurthy.com/static/media/Northwestern-logo.82d1d76beda6e3f817e9.jpeg",
     "index.html": "http://aamurthy.com/index.html",
-    "main.8dbd55e7.css.map": "http://aamurthy.com/static/css/main.8dbd55e7.css.map",
-    "main.addf5473.js.map": "http://aamurthy.com/static/js/main.addf5473.js.map",
+    "main.1873b944.css.map": "http://aamurthy.com/static/css/main.1873b944.css.map",
+    "main.d3c71791.js.map": "http://aamurthy.com/static/js/main.d3c71791.js.map",
     "453.71b58b9f.chunk.js.map": "http://aamurthy.com/static/js/453.71b58b9f.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.8dbd55e7.css",
-    "static/js/main.addf5473.js"
+    "static/css/main.1873b944.css",
+    "static/js/main.d3c71791.js"
   ]
 }

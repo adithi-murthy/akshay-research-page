@@ -192,6 +192,7 @@ img {
   height: 18px;
 }
 .siteHero .mask {
+  background-attachment: scroll !important;
   background: linear-gradient(
     180deg,
     rgba(0, 0, 0, 0.55) 0%,
@@ -239,3 +240,6 @@ img {
     margin: 0.5rem 0.75rem;
   }
 }
+
+/* Never let the page body become a second scroll container */
+html, body { overflow-x: clip; }

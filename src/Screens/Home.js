@@ -21,7 +21,7 @@ const Home = () => {
   }, []);
 
   return (
-    <div style={{ overflowX: "hidden" }}>
+    <div style={{ overflowX: "clip" }}>
       <section id="about-me" className="section">
         <div className="wrap aboutGrid">
           <img src={picture} alt="Akshay Murthy" id="aboutMeImg" />
